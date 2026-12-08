@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3e8d2">
+<title>My Digital Padlet Board</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f3e8d2;
+    color: #594735;
+    font-family: 'DM Sans', sans-serif;
+    padding: 15px;
+}
+
+
+.header {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.header small {
+    letter-spacing: 4px;
+    color: #8e806b;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 50px);
+    margin: 15px 0;
+}
+
+.header p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.divider {
+    width: 90px;
+    height: 2px;
+    background: #89947b;
+    margin: 20px auto;
+}
+
+.board-info {
+    max-width: 1100px;
+    margin: 30px auto 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.board-info h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+.add-btn {
+    border: none;
+    background: #78856e;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.add-btn:hover {
+    background: #59644f;
+}
+
+.board {
+    max-width: 1100px;
+    margin: auto;
+    columns: 3 240px;
+    column-gap: 18px;
+}
+
+.post {
+    display: inline-block;
+    width: 100%;
+    background: #fffaf0;
+    border: 1px solid #d6c5a8;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    break-inside: avoid;
+    box-shadow: 3px 4px 10px #c8b99f;
+    transition: .3s;
+}
+
+.post:hover {
+    transform: translateY(-4px);
+}
+
+.post img {
+    width: 100%;
+    border-radius: 5px;
+    display: block;
+}
+
+.post h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 12px 0 6px;
+    font-size: 19px;
+}
+
+.post p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #766753;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 13px;
+    border-top: 1px solid #e6dccb;
+    padding-top: 10px;
+    font-size: 12px;
+}
+
+.like {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    color: #a36e68;
+}
+
+.like.liked {
+    color: #d34c65;
+}
+
+.quote-card {
+    background: #e6e8d9;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 5px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: #fffaf0;
+    padding: 25px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 18px;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbb99b;
+    background: white;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.modal-content textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    font-size: 12px;
+    color: #8e806b;
+}
+
+@media(max-width:550px) {
+    body { padding: 10px; }
+    .board { columns: 2 140px; column-gap: 10px; }
+    .post { padding: 8px; margin-bottom: 10px; }
+    .post h3 { font-size: 16px; }
+    .post p { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <small>✿ MY PERSONAL SCRAPBOOK ✿</small>
+
+    <h1>My Digital Padlet</h1>
+
+    <p>
+        A little space filled with my dreams, goals,
+        memories, inspirations, and everything
+        that makes life beautiful.
+    </p>
+
+    <div class="divider"></div>
+
+    <p>♡ Dream it. Believe it. Achieve it. ♡</p>
+</header>
+
+<section class="board-info">
+    <div>
+        <h2>✧ My Inspiration Wall</h2>
+        <p style="font-size:12px;color:#8e806b">
+            A collection of my favorite things and dreams.
+        </p>
+    </div>
+
+    <button class="add-btn" onclick="openModal()">
+        + Add a Post
+    </button>
+</section>
+
+<main class="board" id="board">
+
+    <article class="post">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600">
+        <h3>🎓 My Academic Goals</h3>
+        <p>
+            I dream of graduating, making my family proud,
+            and achieving all the things I have worked hard for.
+        </p>
+        <div class="post-footer">
+            <span>Education & Dreams</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+    </article>
+
+    <article class="post">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600">
+        <h3>🏡 My Dream House</h3>
+        <p>
+            A peaceful and comfortable home where
+            my family can create beautiful memories.
+        </p>
+        <div class="post-footer">
+            <span>Future Goals</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+    </article>
+
+    <article class="post">
+        <div class="quote-card">
+            "Believe in yourself.
+            You are capable of amazing things."
+            <br><br>♡
+        </div>
+        <h3>✨ Daily Reminder</h3>
+        <p>
+            Never stop believing in your potential.
+            Every small step matters.
+        </p>
+        <div class="post-footer">
+            <span>Motivation</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+    </article>
+
+    <article class="post">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600">
+        <h3>✈️ Places I Want to Visit</h3>
+        <p>
+            I want to explore beautiful places,
+            experience different cultures, and make memories.
+        </p>
+        <div class="post-footer">
+            <span>Travel Goals</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+    </article>
+
+    <article class="post">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600">
+        <h3>💼 My Future Career</h3>
+        <p>
+            I want to build a successful career,
+            become independent, and do something I love.
+        </p>
+        <div class="post-footer">
+            <span>Career Goals</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+    </article>
+
+    <article class="post">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600">
+        <h3>❤️ My Family</h3>
+        <p>
+            My family is one of my greatest inspirations.
+            I want to give them a happy and comfortable life.
+        </p>
+        <div class="post-footer">
+            <span>Love & Family</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+    </article>
+
+    <article class="post">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600">
+        <h3>🌷 Self Growth</h3>
+        <p>
+            I want to become more confident,
+            independent, patient, and stronger every day.
+        </p>
+        <div class="post-footer">
+            <span>Self Improvement</span>
+            <button class="like" onclick="likePost(this)">♡</button>
+        </div>
+    </article>
+
+</main>
+
+<footer>
+    Made with ♡ | My Personal Digital Padlet
+    <br>Keep dreaming, keep growing.
+</footer>
+
+<!-- ADD POST MODAL -->
+
+<div class="modal" id="postModal">
+    <div class="modal-content">
+        <h2>♡ Create a New Post</h2>
+
+        <input type="text" id="postTitle"
+        placeholder="Post title...">
+
+        <textarea id="postDescription"
+        placeholder="Write something..."></textarea>
+
+        <input type="url" id="postImage"
+        placeholder="Image URL (optional)">
+
+        <div class="modal-actions">
+            <button class="add-btn" onclick="addPost()">
+                Publish
+            </button>
+
+            <button class="add-btn"
+            style="background:#aa8f78"
+            onclick="closeModal()">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("postModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("postModal").style.display = "none";
+}
+
+function likePost(button) {
+    button.classList.toggle("liked");
+    button.innerHTML =
+        button.classList.contains("liked") ? "♥" : "♡";
+}
+
+function addPost() {
+    const title = document.getElementById("postTitle").value.trim();
+    const description = document.getElementById("postDescription").value.trim();
+    const image = document.getElementById("postImage").value.trim();
+
+    if (!title || !description) {
+        alert("Please enter a title and description!");
+        return;
+    }
+
+    const post = document.createElement("article");
+    post.className = "post";
+
+    if (image) {
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = title;
+        img.onerror = function() {
+            this.remove();
+        };
+        post.appendChild(img);
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = description;
+
+    const footer = document.createElement("div");
+    footer.className = "post-footer";
+
+    const category = document.createElement("span");
+    category.textContent = "My Post";
+
+    const like = document.createElement("button");
+    like.className = "like";
+    like.textContent = "♡";
+    like.onclick = function() {
+        likePost(this);
+    };
+
+    footer.append(category, like);
+    post.append(heading, paragraph, footer);
+
+    document.getElementById("board").prepend(post);
+
+    document.getElementById("postTitle").value = "";
+    document.getElementById("postDescription").value = "";
+    document.getElementById("postImage").value = "";
+
+    closeModal();
+}
+
+</script>
+
+</body>
+</html>
